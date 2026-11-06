@@ -1,4 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <Import Project="$(MSBuildThisFileDirectory)..\..\Saku Overclock\Version.props"
+            Condition="Exists('$(MSBuildThisFileDirectory)..\..\Saku Overclock\Version.props')" />
+    
     <PropertyGroup>
         <TargetFrameworks>net10.0;net10.0-windows10.0.19041.0;net10.0-windows</TargetFrameworks>
         <RootNamespace>Saku_Overclock.Shared</RootNamespace>
@@ -8,6 +12,10 @@
         <Nullable>enable</Nullable>
         <IsAotCompatible>true</IsAotCompatible>
         <InvariantGlobalization>true</InvariantGlobalization>
+        <ClientVersion Condition="'$(ClientVersion)' == ''">1.1.0.0</ClientVersion>
+        <AssemblyVersion>$(ClientVersion)</AssemblyVersion>
+        <FileVersion>$(ClientVersion)</FileVersion>
+        <Version>$(ClientVersion)</Version>
     </PropertyGroup>
 
 </Project>
