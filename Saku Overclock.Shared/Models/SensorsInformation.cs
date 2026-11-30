@@ -225,6 +225,18 @@ public class SensorsInformation
 
     #endregion
 
+    #region Adaptive features
+
+    /// <summary>
+    ///     Adaptive features metrics (client side only), null if no adaptive feature is active
+    /// </summary>
+    public AdaptiveMetrics? Adaptive
+    {
+        get; set;
+    }
+
+    #endregion
+
     #region Nvidia GPU Information
     public bool IsNvidiaGpuAvailable
     {
