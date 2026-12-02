@@ -112,7 +112,36 @@ public sealed class AdaptiveMetricsReader : IDisposable
         m.TurboFastTime = d.TurboFastTime;
         m.TurboVendorSlowTime = d.TurboVendorSlowTime;
         m.TurboVendorFastTime = d.TurboVendorFastTime;
+
+        m.UndervoltActive = d.UndervoltActive;
+        m.UndervoltStage = Text(d.UndervoltStage);
+        m.UndervoltPhase = Text(d.UndervoltPhase);
+        m.UndervoltMode = Text(d.UndervoltMode);
+        m.UndervoltAppliedMin = d.UndervoltAppliedMin;
+        m.UndervoltAppliedMax = d.UndervoltAppliedMax;
+        m.UndervoltAppliedAvg = d.UndervoltAppliedAvg;
+        m.UndervoltAppliedCount = d.UndervoltAppliedCount;
+        m.UndervoltTestedSlot = d.UndervoltTestedSlot;
+        m.UndervoltTestedLevel = d.UndervoltTestedLevel;
+        m.UndervoltConfirmSeconds = d.UndervoltConfirmSeconds;
+        m.UndervoltConfirmProgress = d.UndervoltConfirmProgress;
+        m.UndervoltFailures = d.UndervoltFailures;
+        m.UndervoltWheaErrors = d.UndervoltWheaErrors;
+        m.UndervoltCrashes = d.UndervoltCrashes;
+        m.UndervoltVerified = d.UndervoltVerified;
+        m.UndervoltOcCapsRaw = d.UndervoltOcCapsRaw;
+        m.UndervoltStatus = Text(d.UndervoltStatus);
+
+        var slots = new int[UndervoltSlotCount];
+        for (var i = 0; i < slots.Length; i++)
+        {
+            slots[i] = d.UndervoltSlots[i];
+        }
+
+        m.UndervoltSlots = slots;
     }
+
+    private const int UndervoltSlotCount = 16;
 
     private static string Text(ReadOnlySpan<char> span)
     {
