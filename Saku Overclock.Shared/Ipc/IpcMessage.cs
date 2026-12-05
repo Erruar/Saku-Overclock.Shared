@@ -32,6 +32,28 @@ public class ImportPresetsRequest
     public bool Append { get; set; }
 }
 
+public class AddPremadePresetRequest
+{
+    /// <summary>
+    ///     Required premade preset type
+    /// </summary>
+    public PresetType Type { get; set; }
+
+    /// <summary>
+    ///     Preset optimization level
+    /// </summary>
+    public OptimizationLevel Level { get; set; }
+
+    /// <summary>
+    ///     Enable all adaptive features instead of set options (smart mode template)
+    /// </summary>
+    public bool AdaptiveSmart { get; set; }
+
+    public string PresetName { get; set; } = string.Empty;
+    public string PresetDesc { get; set; } = string.Empty;
+    public string PresetIcon { get; set; } = string.Empty;
+}
+
 public class ExportPresetRequest
 {
     public int Index { get; set; }
@@ -75,4 +97,12 @@ public class ApplyPresetRequest
 {
     public Preset Preset { get; set; } = null!;
     public bool SaveInfo { get; set; }
+}
+
+public class SwitchPresetRequest
+{
+    /// <summary>
+    ///     Preset category to cycle: user presets (falls back to templates) or template presets
+    /// </summary>
+    public PresetCycleScope Scope { get; set; }
 }

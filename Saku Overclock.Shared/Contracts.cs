@@ -129,7 +129,7 @@ public interface IPstateGateService
 public interface IApplyerGateService
 {
     Task ApplyPreset(Preset preset, bool saveInfo = false);
-    Task<PresetId?> SwitchNextPreset();
+    Task<PresetId?> SwitchNextPreset(PresetCycleScope scope);
     Task<string?> GetAppliedPreset();
     event Action<Preset>? PresetChanged;
     event Action<List<ApplyResult>>? OnSettingsApplied;
@@ -171,6 +171,7 @@ public record ApplyResult(string ParameterName, bool IsSuccess, SmuStatus SmuSta
 [JsonSerializable(typeof(PresetId))]
 [JsonSerializable(typeof(PresetUpdateMessage))]
 [JsonSerializable(typeof(ImportPresetsRequest))]
+[JsonSerializable(typeof(AddPremadePresetRequest))]
 [JsonSerializable(typeof(ExportPresetRequest))]
 [JsonSerializable(typeof(ExportPresetsRequest))]
 [JsonSerializable(typeof(ExportAllPresetsRequest))]
@@ -191,6 +192,7 @@ public record ApplyResult(string ParameterName, bool IsSuccess, SmuStatus SmuSta
 [JsonSerializable(typeof(List<Notify>))]
 [JsonSerializable(typeof(HardwareInfoSnapshot))]
 [JsonSerializable(typeof(ApplyPresetRequest))]
+[JsonSerializable(typeof(SwitchPresetRequest))]
 [JsonSerializable(typeof(List<ApplyResult>))]
 [JsonSerializable(typeof(List<PstateOperationResult>))]
 [JsonSerializable(typeof(PresetRecommendations))]
