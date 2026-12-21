@@ -164,6 +164,22 @@ public class SensorsInformation
     {
         get; set;
     }
+
+    /// <summary>
+    ///     Thermal throttling forecast
+    /// </summary>
+    public ThrottleForecast CpuThrottleState
+    {
+        get; set;
+    }
+
+    /// <summary>
+    ///     Seconds until thermal throttling, valid with <see cref="ThrottleForecast.Countdown" />
+    /// </summary>
+    public double CpuThrottleTime
+    {
+        get; set;
+    }
     #endregion
 
     #region Battery Information
