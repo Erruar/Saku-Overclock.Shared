@@ -72,6 +72,8 @@ public struct SensorsInformationShared
     public double NvidiaGpuUsage;
     public double NvidiaGpuFrequency;
     public double NvidiaGpuTemperature;
+    public double NvidiaGpuVoltage;
+    public double NvidiaGpuPower;
 
     public int CpuThrottleState;
     public double CpuThrottleTime;

@@ -290,6 +290,14 @@ public class SensorsInformation
     {
         get; set;
     }
+    public double NvidiaGpuVoltage
+    {
+        get; set;
+    }
+    public double NvidiaGpuPower
+    {
+        get; set;
+    }
 
     #endregion
 
